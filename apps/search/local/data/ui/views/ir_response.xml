@@ -1,0 +1,32 @@
+<dashboard version="1.1" refresh="60">
+  <label>IR Response</label>
+  <description>Automated incident response: alerts, containment, notices. Source: index=cmmc_evidence</description>
+  <row>
+    <panel><title>Responses run (7d)</title><single>
+      <search><query>index=cmmc_evidence source=ir-response earliest=-7d | stats count</query></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x0877A6","0x0877A6"]</option><option name="useColors">1</option><option name="rangeValues">[0]</option></single></panel>
+    <panel><title>Passed</title><single>
+      <search><query>index=cmmc_evidence source=ir-response result=PASS earliest=-7d | stats count</query></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53A051","0x53A051"]</option><option name="useColors">1</option><option name="rangeValues">[0]</option></single></panel>
+    <panel><title>Failed</title><single>
+      <search><query>index=cmmc_evidence source=ir-response result=FAIL earliest=-7d | stats count</query></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53A051","0xDC4E41"]</option><option name="useColors">1</option><option name="rangeValues">[0]</option></single></panel>
+    <panel><title>Real alerts fired (7d)</title><single>
+      <search><query>index=cmmc_evidence source="IR - *" earliest=-7d | stats count</query></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53A051","0xF1813F"]</option><option name="useColors">1</option><option name="rangeValues">[0]</option></single></panel>
+  </row>
+  <row>
+    <panel><title>Response timeline</title><chart>
+      <search><query>index=cmmc_evidence (source=ir-response OR source=ir-notify OR source="IR - *") earliest=-7d | timechart span=1h count by source</query></search>
+      <option name="charting.chart">column</option><option name="charting.chart.stackMode">stacked</option>
+      <option name="charting.seriesColors">[0x53A051,0xF1813F,0x0877A6,0xDC4E41,0xF8BE34]</option></chart></panel>
+  </row>
+  <row>
+    <panel><title>Latest responses and notices</title><table>
+      <search><query>index=cmmc_evidence (source=ir-response OR source=ir-notify) earliest=-7d | sort - _time | table _time source _raw | head 20</query></search>
+      <option name="count">10</option></table></panel>
+    <panel><title>Wi-Fi clients failing to connect (24h, router)</title><table>
+      <search><query>index=network sourcetype=asus:syslog "handshake timeout" earliest=-24h | rex "(?&lt;client&gt;([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})" | stats count by client | sort - count | head 10</query></search>
+      <option name="count">10</option></table></panel>
+  </row>
+</dashboard>

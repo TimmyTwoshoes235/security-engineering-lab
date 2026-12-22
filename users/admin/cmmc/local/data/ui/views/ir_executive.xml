@@ -1,0 +1,1308 @@
+
+<dashboard version="2" theme="light">
+    <label>IR Executive Summary</label>
+    <description>Real data: index=cmmc_evidence and index=network</description>
+    <definition><![CDATA[
+{
+	"title": "IR Executive Summary",
+	"description": "Real data: index=cmmc_evidence and index=network",
+	"inputs": {},
+	"defaults": {
+		"dataSources": {
+			"ds.search": {
+				"options": {}
+			}
+		}
+	},
+	"visualizations": {
+		"viz_1v0TnAi7": {
+			"options": {
+				"fillColor": "#ffffff",
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_2Y5G6xub": {
+			"options": {
+				"fontColor": "#909090",
+				"markdown": "Wi-Fi clients failing"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_46mBQRrA": {
+			"options": {
+				"markdown": "## Where alerts come from"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_903rCKeL": {
+			"options": {
+				"fontSize": "extraLarge",
+				"markdown": "# Executive Summary"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_9p4gm09n": {
+			"dataSources": {
+				"primary": "ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"sparklineDisplay": "off"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_ADTg16xR": {
+			"options": {
+				"markdown": "### **Responses completed**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_AdSFZteD": {
+			"dataSources": {
+				"primary": "ds_LTHebRF9_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"sparklineDisplay": "off"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_BCtQcwyb": {
+			"options": {
+				"preserveAspectRatio": true,
+				"src": "data:image/png;base64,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"
+			},
+			"type": "splunk.image"
+		},
+		"viz_Dl2kyX5E": {
+			"options": {
+				"fontColor": "#909090",
+				"markdown": "Width shows how many events each log source produced"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_E7LcwW9y": {
+			"dataSources": {
+				"primary": "ds_QW1SdJ16_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"sparklineDisplay": "off"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_GB7JXPXw": {
+			"options": {
+				"preserveAspectRatio": true,
+				"src": "/static/app/splunk-dashboard-studio/images/examples-hub/security/devices.png"
+			},
+			"type": "splunk.image"
+		},
+		"viz_GgdlEpAT": {
+			"options": {
+				"fontSize": "large",
+				"markdown": "### **Threat Level**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_I4FfkIu4": {
+			"dataSources": {
+				"primary": "ds_446ij0Ag"
+			},
+			"options": {
+				"backgroundColor": "transparent"
+			},
+			"type": "splunk.sankey"
+		},
+		"viz_JD9106hz": {
+			"options": {
+				"fontSize": "large",
+				"markdown": "### **Risk Factors**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_Jk1Bdfpl": {
+			"dataSources": {
+				"primary": "ds_QW1SdJ16_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"areaOpacity": 0.3,
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"nullValueDisplay": "connect",
+				"seriesColors": [
+					"#FFFFFF"
+				],
+				"showYMajorGridLines": false,
+				"xAxisLabelVisibility": "hide",
+				"xAxisMajorTickVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"yAxisLabelVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			},
+			"type": "splunk.area"
+		},
+		"viz_LK04XQ2J": {
+			"options": {
+				"fillColor": "#ffffff",
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_MN4xX0yb": {
+			"options": {
+				"markdown": "### **Total Threats**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_Nz4UoCeA": {
+			"options": {
+				"fillColor": "#ffffff",
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_PcUCkRBJ": {
+			"dataSources": {
+				"primary": "ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"majorValue": "> sparklineValues | lastPoint()",
+				"sparklineDisplay": "off",
+				"sparklineValues": "> primary | seriesByName('mitigated')",
+				"trendFontSize": 18,
+				"trendValue": "> sparklineValues | delta(-2)"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_Rd4g1t3E": {
+			"options": {
+				"markdown": ""
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_VCuSPgmE": {
+			"options": {
+				"fillColor": "#708794",
+				"rx": 20,
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_W1mC5aML": {
+			"options": {
+				"preserveAspectRatio": true,
+				"src": "/static/app/splunk-dashboard-studio/images/examples-hub/security/network.png"
+			},
+			"type": "splunk.image"
+		},
+		"viz_YCmcql2l": {
+			"context": {
+				"majorColorEditorConfig": [
+					{
+						"to": 20,
+						"value": "#e85b79"
+					},
+					{
+						"from": 20,
+						"to": 75,
+						"value": "#f7933f"
+					},
+					{
+						"from": 75,
+						"value": "#cef06c"
+					}
+				],
+				"trendColorEditorConfig": [
+					{
+						"to": 0,
+						"value": "#9E2520"
+					},
+					{
+						"from": 0,
+						"value": "#1C6B2D"
+					}
+				]
+			},
+			"dataSources": {
+				"primary": "ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"majorColor": "> majorValue | rangeValue(majorColorEditorConfig)",
+				"sparklineDisplay": "off",
+				"trendColor": "> majorValue | rangeValue(majorColorEditorConfig)"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_awXhrL80": {
+			"options": {
+				"fontColor": "#909090",
+				"markdown": "Alerts fired"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_b2Ke0gaF": {
+			"dataSources": {
+				"primary": "ds_Ys7KyEPQ"
+			},
+			"options": {
+				"areaOpacity": 0.3,
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"nullValueDisplay": "connect",
+				"seriesColors": [
+					"#FFFFFF"
+				],
+				"showYMajorGridLines": false,
+				"xAxisLabelVisibility": "hide",
+				"xAxisMajorTickVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"yAxisLabelVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			},
+			"type": "splunk.area"
+		},
+		"viz_bOqs1dil": {
+			"dataSources": {
+				"primary": "ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"areaOpacity": 0.3,
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"nullValueDisplay": "connect",
+				"seriesColors": [
+					"#FFFFFF"
+				],
+				"showYMajorGridLines": false,
+				"xAxisLabelVisibility": "hide",
+				"xAxisMajorTickVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"yAxisLabelVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			},
+			"type": "splunk.area"
+		},
+		"viz_cfBBlpoa": {
+			"options": {
+				"fontSize": "large",
+				"markdown": "### **Security Score**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_chart_1": {
+			"dataSources": {
+				"primary": "ds_search_1"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"dataValuesDisplay": "off",
+				"legendDisplay": "top",
+				"legendMode": "standard",
+				"legendTruncation": "ellipsisMiddle",
+				"nullValueDisplay": "gaps",
+				"overlayFields": [
+					"\"Security Score\""
+				],
+				"showIndependentYRanges": false,
+				"showOverlayY2Axis": true,
+				"showRoundedY2AxisLabels": false,
+				"showSplitSeries": false,
+				"showY2MajorGridLines": true,
+				"xAxisLabelRotation": 0,
+				"xAxisTitleText": "no",
+				"xAxisTitleVisibility": "hide",
+				"y2AxisAbbreviation": "auto",
+				"y2AxisMax": 100,
+				"y2AxisScale": "linear",
+				"y2AxisTitleVisibility": "hide",
+				"yAxisAbbreviation": "auto",
+				"yAxisScale": "linear",
+				"yAxisTitleVisibility": "hide"
+			},
+			"showLastUpdated": false,
+			"showProgressBar": false,
+			"type": "splunk.area"
+		},
+		"viz_dgMCxvya": {
+			"options": {
+				"preserveAspectRatio": true,
+				"src": "$Threat Level Icon:result.icon$"
+			},
+			"type": "splunk.image"
+		},
+		"viz_iI2Jpb8D": {
+			"options": {
+				"fillColor": "#708794",
+				"rx": 20,
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_isJRWTT6": {
+			"dataSources": {
+				"primary": "ds_LTHebRF9_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"areaOpacity": 0.3,
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"nullValueDisplay": "connect",
+				"seriesColors": [
+					"#FFFFFF"
+				],
+				"showYMajorGridLines": false,
+				"xAxisLabelVisibility": "hide",
+				"xAxisMajorTickVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"yAxisLabelVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			},
+			"type": "splunk.area"
+		},
+		"viz_kQtw1oXu": {
+			"dataSources": {
+				"primary": "ds_VzNQIMMM"
+			},
+			"options": {
+				"center": [
+					20.040183884278633,
+					-10.439508885322311
+				],
+				"layers": [
+					{
+						"bubbleSize": "> primary | frameBySeriesNames('outside source')",
+						"seriesColors": [
+							"#00CDAF"
+						],
+						"type": "bubble"
+					}
+				],
+				"zoom": 1
+			},
+			"type": "splunk.map"
+		},
+		"viz_m6UCaPY7": {
+			"dataSources": {
+				"primary": "ds_1rOS3FYc"
+			},
+			"options": {
+				"areaOpacity": 0.3,
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"nullValueDisplay": "connect",
+				"seriesColors": [
+					"#FFFFFF"
+				],
+				"showYMajorGridLines": false,
+				"xAxisLabelVisibility": "hide",
+				"xAxisMajorTickVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"yAxisLabelVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			},
+			"type": "splunk.area"
+		},
+		"viz_nMS3AY4H": {
+			"dataSources": {
+				"primary": "ds_e87D3wms_ds_LTHebRF9_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"sparklineDisplay": "off"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_nO6v2d6Z": {
+			"options": {
+				"markdown": "#### **Network Access**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_qZjsuKFx": {
+			"dataSources": {
+				"primary": "ds_e87D3wms_ds_LTHebRF9_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"areaOpacity": 0.3,
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"nullValueDisplay": "connect",
+				"seriesColors": [
+					"#FFFFFF"
+				],
+				"showYMajorGridLines": false,
+				"xAxisLabelVisibility": "hide",
+				"xAxisMajorTickVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"yAxisLabelVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			},
+			"type": "splunk.area"
+		},
+		"viz_tQ1F8zM2": {
+			"options": {
+				"fillColor": "#ffffff",
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_ubcXOAAd": {
+			"options": {
+				"fontSize": "large",
+				"markdown": "# $Threat Level:result.level$"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_uyLaWAAJ": {
+			"options": {
+				"fontColor": "#909090",
+				"markdown": "$Threat Level:result.level$ risk of cyber attacks"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_vZeQnLn1": {
+			"options": {
+				"fontColor": "#909090",
+				"markdown": "Failed responses"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_w45P1CxU": {
+			"options": {
+				"fillColor": "#ffffff",
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_xSTbfudg": {
+			"options": {
+				"fontColor": "#909090",
+				"markdown": "Notices sent"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_xszFpyWd": {
+			"options": {
+				"markdown": "#### **Device Security**"
+			},
+			"type": "splunk.markdown"
+		},
+		"viz_ykwd2HVA": {
+			"dataSources": {
+				"primary": "ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"majorValue": "> sparklineValues | lastPoint()",
+				"sparklineDisplay": "off",
+				"sparklineValues": "> primary | seriesByName('total')",
+				"trendFontSize": 18,
+				"trendValue": "> sparklineValues | delta(-2)"
+			},
+			"type": "splunk.singlevalue"
+		},
+		"viz_yrnTfz48": {
+			"dataSources": {
+				"primary": "ds_aNJrIUWu_ds_xsRIm6SV"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"gaugeRanges": [
+					{
+						"from": 90,
+						"to": 100,
+						"value": "#CEF06C"
+					},
+					{
+						"from": 50,
+						"to": 90,
+						"value": "#F7933F"
+					},
+					{
+						"from": 0,
+						"to": 50,
+						"value": "#E85B79"
+					}
+				],
+				"orientation": "horizontal"
+			},
+			"showLastUpdated": false,
+			"showProgressBar": false,
+			"type": "splunk.markergauge"
+		},
+		"viz_yyAmIyVi": {
+			"options": {
+				"fillColor": "#ffffff",
+				"strokeColor": "transparent"
+			},
+			"type": "splunk.rectangle"
+		},
+		"viz_mapHead": {
+			"type": "splunk.markdown",
+			"options": {
+				"markdown": "### **Outside connections to the router (24h)**"
+			}
+		},
+		"viz_covHead": {
+			"type": "splunk.markdown",
+			"options": {
+				"markdown": "## Detection coverage"
+			}
+		},
+		"viz_covN": {
+			"type": "splunk.singlevalue",
+			"dataSources": {
+				"primary": "ds_covN"
+			},
+			"options": {
+				"majorColor": "#00CDAF",
+				"underLabel": "attack techniques we watch"
+			}
+		},
+		"viz_gapN": {
+			"type": "splunk.singlevalue",
+			"dataSources": {
+				"primary": "ds_gapN"
+			},
+			"options": {
+				"majorColor": "#F8BE34",
+				"underLabel": "techniques with no alert yet"
+			}
+		},
+		"viz_gapT": {
+			"type": "splunk.table",
+			"dataSources": {
+				"primary": "ds_gapT"
+			},
+			"options": {
+				"backgroundColor": "transparent"
+			}
+		}
+	},
+	"dataSources": {
+		"ds_1rOS3FYc": {
+			"name": "Threats Mitigated",
+			"options": {
+				"extend": "ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV",
+				"query": "| table _time mitigated"
+			},
+			"type": "ds.chain"
+		},
+		"ds_446ij0Ag": {
+			"name": "Where alerts come from",
+			"options": {
+				"query": "index=cmmc_evidence | stats count by source, sourcetype",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV": {
+			"name": "Failed responses",
+			"options": {
+				"query": "index=cmmc_evidence source=ir-response result=FAIL | timechart span=1d count",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_LTHebRF9_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV": {
+			"name": "Wi-Fi clients failing",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog \"handshake timeout\" | rex \"(?<client>([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2})\" | timechart span=1d dc(client)",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_QW1SdJ16_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV": {
+			"name": "Alerts fired",
+			"options": {
+				"query": "index=cmmc_evidence source=\"IR - *\" | timechart span=1d count",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_VzNQIMMM": {
+			"name": "Outside connections (map)",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog | rex \"SRC=(?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)\" | where isnotnull(src_ip) AND NOT cidrmatch(\"10.0.0.0/8\",src_ip) AND NOT cidrmatch(\"172.16.0.0/12\",src_ip) AND NOT cidrmatch(\"192.168.0.0/16\",src_ip) | iplocation src_ip | where isnotnull(lat) | eval kind=\"outside source\" | geostats latfield=lat longfield=lon count by kind",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_Ys7KyEPQ": {
+			"name": "Total Threats",
+			"options": {
+				"extend": "ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV",
+				"query": "| table _time total"
+			},
+			"type": "ds.chain"
+		},
+		"ds_aNJrIUWu_ds_xsRIm6SV": {
+			"name": "Security Score",
+			"options": {
+				"query": "index=cmmc_evidence source=ir-response | stats count(eval(result=\"PASS\")) as p count as t | eval score=if(t=0,0,round(100*p/t)) | table score",
+				"queryParameters": {
+					"earliest": "-30d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_e87D3wms_ds_LTHebRF9_ds_7GyjbxRJ_ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV": {
+			"name": "Notices sent",
+			"options": {
+				"query": "index=cmmc_evidence source=ir-notify | timechart span=1d count",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_rxRXlH3G": {
+			"name": "Threat Level Icon",
+			"options": {
+				"enableSmartSources": true,
+				"extend": "ds_xUKNRSkD",
+				"query": "| eval icon=\"icon_severe.png\"\n| eval icon=if(level=\"High\", \"icon_high.png\", icon)\n| eval icon=if(level=\"Elevated\", \"icon_elevated.png\", icon)\n| eval icon=if(level=\"Guarded\", \"icon_guarded.png\", icon)\n| eval icon=if(level=\"Low\", \"icon_low.png\", icon)\n| eval icon=\"/static/app/splunk-dashboard-studio/images/examples-hub/security/\"+icon\n| fields icon"
+			},
+			"type": "ds.chain"
+		},
+		"ds_search_1": {
+			"name": "Security Score vs responses",
+			"options": {
+				"query": "index=cmmc_evidence source=ir-response | eval pass=if(result=\"PASS\",100,0) | timechart span=1d count as \"IR responses\" avg(pass) as \"Security Score\"",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_xUKNRSkD": {
+			"name": "Threat Level",
+			"options": {
+				"enableSmartSources": true,
+				"query": "index=cmmc_evidence source=\"IR - *\" | stats count | eval level=case(count>=10,\"Severe\",count>=5,\"High\",count>=3,\"Elevated\",count>=1,\"Guarded\",1=1,\"Low\") | table level",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_zXAB6yt5_ds_aNJrIUWu_ds_xsRIm6SV": {
+			"name": "Alerts and responses",
+			"options": {
+				"query": "index=cmmc_evidence | timechart span=6h count(eval(match(source,\"^IR - \"))) as total count(eval(source=\"ir-response\" AND result=\"PASS\")) as mitigated",
+				"queryParameters": {
+					"earliest": "-7d",
+					"latest": "now"
+				}
+			},
+			"type": "ds.search"
+		},
+		"ds_covN": {
+			"type": "ds.search",
+			"name": "Techniques covered",
+			"options": {
+				"query": "| inputlookup detection_coverage.csv | stats count(eval(status=\"Covered\")) as covered",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			}
+		},
+		"ds_gapN": {
+			"type": "ds.search",
+			"name": "Known attack techniques with no alert",
+			"options": {
+				"query": "| inputlookup detection_coverage.csv | stats count(eval(status=\"Gap\")) as gaps",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			}
+		},
+		"ds_gapT": {
+			"type": "ds.search",
+			"name": "Biggest gaps",
+			"options": {
+				"query": "| inputlookup detection_coverage.csv | where status=\"Gap\" | sort - escu_rules | head 8 | rename technique as \"Attack technique\", escu_rules as \"Ready-made rules available\" | fields - our_alerts status",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			}
+		}
+	},
+	"layout": {
+		"globalInputs": [],
+		"layoutDefinitions": {
+			"layout_1": {
+				"options": {
+					"backgroundImage": {
+						"h": 960,
+						"src": "/static/app/splunk-dashboard-studio/images/examples-hub/security/background.png",
+						"w": 1440,
+						"x": 0,
+						"y": 0
+					},
+					"height": 1320,
+					"width": 1440
+				},
+				"structure": [
+					{
+						"item": "viz_yyAmIyVi",
+						"position": {
+							"h": 300,
+							"w": 360,
+							"x": 1050,
+							"y": 620
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_tQ1F8zM2",
+						"position": {
+							"h": 670,
+							"w": 990,
+							"x": 30,
+							"y": 260
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_kQtw1oXu",
+						"position": {
+							"h": 360,
+							"w": 970,
+							"x": 40,
+							"y": 560
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_903rCKeL",
+						"position": {
+							"h": 50,
+							"w": 460,
+							"x": 30,
+							"y": 30
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_Nz4UoCeA",
+						"position": {
+							"h": 130,
+							"w": 310,
+							"x": 710,
+							"y": 100
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_I4FfkIu4",
+						"position": {
+							"h": 210,
+							"w": 990,
+							"x": 30,
+							"y": 340
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_LK04XQ2J",
+						"position": {
+							"h": 130,
+							"w": 310,
+							"x": 370,
+							"y": 100
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_w45P1CxU",
+						"position": {
+							"h": 130,
+							"w": 310,
+							"x": 30,
+							"y": 100
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_1v0TnAi7",
+						"position": {
+							"h": 490,
+							"w": 360,
+							"x": 1050,
+							"y": 100
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_46mBQRrA",
+						"position": {
+							"h": 40,
+							"w": 300,
+							"x": 50,
+							"y": 280
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_Dl2kyX5E",
+						"position": {
+							"h": 40,
+							"w": 700,
+							"x": 50,
+							"y": 310
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_yrnTfz48",
+						"position": {
+							"h": 100,
+							"w": 400,
+							"x": 1030,
+							"y": 240
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_YCmcql2l",
+						"position": {
+							"h": 100,
+							"w": 170,
+							"x": 1070,
+							"y": 130
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_cfBBlpoa",
+						"position": {
+							"h": 40,
+							"w": 300,
+							"x": 1060,
+							"y": 110
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_BCtQcwyb",
+						"position": {
+							"h": 70,
+							"w": 80,
+							"x": 1290,
+							"y": 140
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_ykwd2HVA",
+						"position": {
+							"h": 60,
+							"w": 220,
+							"x": 390,
+							"y": 140
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_ADTg16xR",
+						"position": {
+							"h": 30,
+							"w": 300,
+							"x": 720,
+							"y": 110
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_MN4xX0yb",
+						"position": {
+							"h": 30,
+							"w": 300,
+							"x": 380,
+							"y": 110
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_PcUCkRBJ",
+						"position": {
+							"h": 60,
+							"w": 220,
+							"x": 730,
+							"y": 140
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_m6UCaPY7",
+						"position": {
+							"h": 70,
+							"w": 330,
+							"x": 700,
+							"y": 170
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_b2Ke0gaF",
+						"position": {
+							"h": 70,
+							"w": 330,
+							"x": 360,
+							"y": 170
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_dgMCxvya",
+						"position": {
+							"h": 70,
+							"w": 70,
+							"x": 50,
+							"y": 140
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_uyLaWAAJ",
+						"position": {
+							"h": 40,
+							"w": 200,
+							"x": 140,
+							"y": 190
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_GgdlEpAT",
+						"position": {
+							"h": 40,
+							"w": 300,
+							"x": 40,
+							"y": 110
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_9p4gm09n",
+						"position": {
+							"h": 80,
+							"w": 130,
+							"x": 1070,
+							"y": 790
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_vZeQnLn1",
+						"position": {
+							"h": 40,
+							"w": 160,
+							"x": 1070,
+							"y": 850
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_2Y5G6xub",
+						"position": {
+							"h": 40,
+							"w": 140,
+							"x": 1240,
+							"y": 850
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_AdSFZteD",
+						"position": {
+							"h": 80,
+							"w": 130,
+							"x": 1240,
+							"y": 790
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_xSTbfudg",
+						"position": {
+							"h": 40,
+							"w": 140,
+							"x": 1240,
+							"y": 730
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_awXhrL80",
+						"position": {
+							"h": 40,
+							"w": 120,
+							"x": 1080,
+							"y": 730
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_E7LcwW9y",
+						"position": {
+							"h": 80,
+							"w": 130,
+							"x": 1070,
+							"y": 670
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_nMS3AY4H",
+						"position": {
+							"h": 80,
+							"w": 130,
+							"x": 1240,
+							"y": 670
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_chart_1",
+						"position": {
+							"h": 210,
+							"w": 340,
+							"x": 1060,
+							"y": 370
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_JD9106hz",
+						"position": {
+							"h": 40,
+							"w": 300,
+							"x": 1070,
+							"y": 640
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_iI2Jpb8D",
+						"position": {
+							"h": 50,
+							"w": 170,
+							"x": 1050,
+							"y": 30
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_VCuSPgmE",
+						"position": {
+							"h": 50,
+							"w": 170,
+							"x": 1240,
+							"y": 30
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_nO6v2d6Z",
+						"position": {
+							"h": 30,
+							"w": 120,
+							"x": 1100,
+							"y": 40
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_xszFpyWd",
+						"position": {
+							"h": 30,
+							"w": 120,
+							"x": 1290,
+							"y": 40
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_Jk1Bdfpl",
+						"position": {
+							"h": 40,
+							"w": 130,
+							"x": 1070,
+							"y": 750
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_qZjsuKFx",
+						"position": {
+							"h": 40,
+							"w": 130,
+							"x": 1240,
+							"y": 750
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_isJRWTT6",
+						"position": {
+							"h": 40,
+							"w": 130,
+							"x": 1240,
+							"y": 870
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_bOqs1dil",
+						"position": {
+							"h": 40,
+							"w": 130,
+							"x": 1070,
+							"y": 870
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_W1mC5aML",
+						"position": {
+							"h": 50,
+							"w": 40,
+							"x": 1060,
+							"y": 30
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_GB7JXPXw",
+						"position": {
+							"h": 50,
+							"w": 40,
+							"x": 1250,
+							"y": 30
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_ubcXOAAd",
+						"position": {
+							"h": 50,
+							"w": 200,
+							"x": 140,
+							"y": 150
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_Rd4g1t3E",
+						"position": {
+							"h": 300,
+							"w": 300,
+							"x": 480,
+							"y": 333
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_mapHead",
+						"position": {
+							"x": 50,
+							"y": 565,
+							"w": 600,
+							"h": 35
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_covHead",
+						"position": {
+							"x": 50,
+							"y": 940,
+							"w": 600,
+							"h": 40
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_covN",
+						"position": {
+							"x": 40,
+							"y": 990,
+							"w": 320,
+							"h": 150
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_gapN",
+						"position": {
+							"x": 380,
+							"y": 990,
+							"w": 320,
+							"h": 150
+						},
+						"type": "block"
+					},
+					{
+						"item": "viz_gapT",
+						"position": {
+							"x": 720,
+							"y": 990,
+							"w": 690,
+							"h": 300
+						},
+						"type": "block"
+					}
+				],
+				"type": "absolute"
+			}
+		},
+		"options": {
+			"showTitleAndDescription": false
+		},
+		"tabs": {
+			"items": [
+				{
+					"label": "New tab",
+					"layoutId": "layout_1"
+				}
+			]
+		}
+	}
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{
+	"hideEdit": false,
+	"hideOpenInSearch": false,
+	"hideExport": false
+}
+    ]]></meta>
+</dashboard>

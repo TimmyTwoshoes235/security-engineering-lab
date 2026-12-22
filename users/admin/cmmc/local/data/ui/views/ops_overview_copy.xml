@@ -1,0 +1,1320 @@
+
+<dashboard version="2" theme="light">
+    <label>Ops Overview Copy</label>
+    <description>Simple view of what is coming in and what looks wrong. Source: index=endpoint.</description>
+    <definition><![CDATA[
+{
+	"dataSources": {
+		"ds_r2Gups85": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint (EventCode=4720 OR EventCode=4722 OR EventCode=4725 OR EventCode=4726) | fillnull value=unknown user | stats count by host, user, EventCode | collect index=cmmc_evidence source=\"IR - Account created or disabled\"",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Table search"
+		},
+		"ds_MWjuxPxx": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog\n| timechart count",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Router Activity - Column chart search"
+		},
+		"ds_NwAFbZNx": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog\n| stats count",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Single value search"
+		},
+		"ds_gS84BqT5": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog\n| rex max_match=0 \"(?<ip>\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b)\"\n| stats count by ip\n| sort -count",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Public IP addresses - Table search"
+		},
+		"ds_56IGDsW9": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog\n| rex max_match=0 \"(?<ip>\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b)\"\n| mvexpand ip\n| stats count by ip\n| sort -count",
+				"queryParameters": {
+					"earliest": "-7d@h",
+					"latest": "now"
+				}
+			},
+			"name": "Local IP activity - Bar chart search"
+		},
+		"ds_2FxsMv5F": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network sourcetype=asus:syslog\n(\"login failed\" OR \"authentication failed\" OR \"invalid password\")\n| stats count",
+				"queryParameters": {
+					"earliest": "-7d@h",
+					"latest": "now"
+				}
+			},
+			"name": "Failed Router Log ins - Single value search"
+		},
+		"ds_YrCvFajp": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint | stats dc(host)",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Hosts reporting - Single value search"
+		},
+		"ds_WCbVItEX": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint | stats count",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Events received _last 24h_ - Single value search"
+		},
+		"ds_GzqMRRUi": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint \"Failed password\" | stats count",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Failed logins _last 24h_ - Single value search"
+		},
+		"ds_dFpBe9P4": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint | timechart span=1h count",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Events over time - Column chart search"
+		},
+		"ds_Y6pXAbas": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint \"Failed password\" | rex \"for (?:invalid user )?(?<user>\\S+) from\" | stats count by user",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Failed logins by user - Bar chart search"
+		},
+		"ds_mBXQO6y4": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=endpoint | head 20 | table _time host source _raw",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Latest events - Table search"
+		},
+		"ds_cxRXxefs": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network | rex \"%(?<facility>[A-Z_]+)-\\d-(?<mnemonic>[A-Z_]+)\" | stats count by mnemonic",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Network devices_ events by type _Cisco-style_ - Bar chart search"
+		},
+		"ds_OW0Iv80C": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=network | rex \"^\\w+\\s+\\d+\\s+[\\d:]+\\s+(?<device>\\S+):\" | head 10 | table _time device _raw",
+				"queryParameters": {
+					"earliest": "-24h",
+					"latest": "now"
+				}
+			},
+			"name": "Network devices_ latest events - Table search"
+		},
+		"ds_siA78s3k": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=\"network\" sourcetype=\"cisco test\"",
+				"queryParameters": {
+					"earliest": "0"
+				}
+			},
+			"name": "Events 1 search"
+		},
+		"ds_e0OYoqNM": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_siA78s3k"
+			},
+			"name": "Events 2 search"
+		},
+		"ds_mhZattYO": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=* sourcetype=syslog | head 20",
+				"queryParameters": {
+					"earliest": "0"
+				}
+			},
+			"name": "Events 3 search"
+		},
+		"ds_WZrKCVax": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_mhZattYO"
+			},
+			"name": "Events 4 search"
+		},
+		"ds_9qecGbMB": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=*",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Events 5 search"
+		},
+		"ds_3jkbd90N": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_9qecGbMB"
+			},
+			"name": "Events 6 search"
+		},
+		"ds_8nB8FqqF": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=* \\| stats count by host",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Events 7 search"
+		},
+		"ds_7hnM65n1": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_8nB8FqqF"
+			},
+			"name": "Events 8 search"
+		},
+		"ds_AXNdaJbU": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=* \\| timechart count",
+				"queryParameters": {
+					"earliest": "0"
+				}
+			},
+			"name": "Events 9 search"
+		},
+		"ds_SpeP2kwF": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_AXNdaJbU"
+			},
+			"name": "Events 10 search"
+		},
+		"ds_BYVHaK6y": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=* error",
+				"queryParameters": {
+					"earliest": "0"
+				}
+			},
+			"name": "Events 11 search"
+		},
+		"ds_tgLbnc6C": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_BYVHaK6y"
+			},
+			"name": "Events 12 search"
+		},
+		"ds_PHwEgal3": {
+			"type": "ds.search",
+			"options": {
+				"query": "index=* failed",
+				"queryParameters": {
+					"earliest": "-24h@h",
+					"latest": "now"
+				}
+			},
+			"name": "Events 13 search"
+		},
+		"ds_FXilkF7A": {
+			"type": "ds.chain",
+			"options": {
+				"query": "| fieldsummary maxvals=10",
+				"extend": "ds_PHwEgal3"
+			},
+			"name": "Events 14 search"
+		}
+	},
+	"visualizations": {
+		"viz_KTJ7UUl7": {
+			"type": "splunk.table",
+			"options": {
+				"count": 20,
+				"dataOverlayMode": "none",
+				"drilldown": "none",
+				"showRowNumbers": false,
+				"showInternalFields": false
+			},
+			"dataSources": {
+				"primary": "ds_r2Gups85"
+			}
+		},
+		"viz_kYELvyAJ": {
+			"type": "splunk.column",
+			"options": {
+				"yAxisAbbreviation": "auto",
+				"y2AxisAbbreviation": "auto",
+				"showRoundedY2AxisLabels": false,
+				"legendTruncation": "ellipsisMiddle",
+				"showY2MajorGridLines": true,
+				"xAxisLabelRotation": 0,
+				"xAxisTitleVisibility": "show",
+				"yAxisTitleVisibility": "show",
+				"y2AxisTitleVisibility": "show",
+				"yAxisScale": "linear",
+				"showOverlayY2Axis": false,
+				"y2AxisScale": "inherit",
+				"dataValuesDisplay": "off",
+				"stackMode": "auto",
+				"showSplitSeries": false,
+				"showIndependentYRanges": false,
+				"legendDisplay": "right"
+			},
+			"dataSources": {
+				"primary": "ds_MWjuxPxx"
+			},
+			"title": "Router Activity"
+		},
+		"viz_QrcjFYfM": {
+			"type": "splunk.singlevalue",
+			"options": {
+				"numberPrecision": 0,
+				"sparklineDisplay": "below",
+				"trendDisplay": "absolute",
+				"unitPosition": "after",
+				"shouldUseThousandSeparators": true,
+				"majorColor": "#171d21"
+			},
+			"context": {
+				"convertedColorRange": [
+					{
+						"from": 100,
+						"value": "#dc4e41"
+					},
+					{
+						"from": 70,
+						"to": 100,
+						"value": "#f1813f"
+					},
+					{
+						"from": 30,
+						"to": 70,
+						"value": "#f8be34"
+					},
+					{
+						"from": 0,
+						"to": 30,
+						"value": "#0877a6"
+					},
+					{
+						"to": 0,
+						"value": "#53a051"
+					}
+				]
+			},
+			"dataSources": {
+				"primary": "ds_NwAFbZNx"
+			}
+		},
+		"viz_iNb2IJqI": {
+			"type": "splunk.table",
+			"options": {
+				"count": 20,
+				"dataOverlayMode": "none",
+				"drilldown": "none",
+				"showRowNumbers": false,
+				"showInternalFields": false
+			},
+			"dataSources": {
+				"primary": "ds_gS84BqT5"
+			},
+			"title": "Public IP addresses"
+		},
+		"viz_AOfWwWha": {
+			"type": "splunk.bar",
+			"options": {
+				"yAxisAbbreviation": "auto",
+				"y2AxisAbbreviation": "auto",
+				"showRoundedY2AxisLabels": false,
+				"legendTruncation": "ellipsisMiddle",
+				"showY2MajorGridLines": true,
+				"xAxisTitleVisibility": "show",
+				"yAxisTitleVisibility": "show",
+				"y2AxisTitleVisibility": "show",
+				"yAxisScale": "linear",
+				"dataValuesDisplay": "all",
+				"stackMode": "auto",
+				"showSplitSeries": false,
+				"showIndependentYRanges": false,
+				"legendDisplay": "right"
+			},
+			"dataSources": {
+				"primary": "ds_56IGDsW9"
+			},
+			"title": "Local IP activity"
+		},
+		"viz_3yvtJIGH": {
+			"type": "splunk.singlevalue",
+			"options": {
+				"numberPrecision": 0,
+				"sparklineDisplay": "below",
+				"trendDisplay": "absolute",
+				"unitPosition": "after",
+				"shouldUseThousandSeparators": true,
+				"majorColor": "#171d21"
+			},
+			"context": {
+				"convertedColorRange": [
+					{
+						"from": 100,
+						"value": "#dc4e41"
+					},
+					{
+						"from": 70,
+						"to": 100,
+						"value": "#f1813f"
+					},
+					{
+						"from": 30,
+						"to": 70,
+						"value": "#f8be34"
+					},
+					{
+						"from": 0,
+						"to": 30,
+						"value": "#0877a6"
+					},
+					{
+						"to": 0,
+						"value": "#53a051"
+					}
+				]
+			},
+			"dataSources": {
+				"primary": "ds_2FxsMv5F"
+			},
+			"title": "Failed Router Log ins"
+		},
+		"viz_F0Lsp3iV": {
+			"type": "splunk.singlevalue",
+			"options": {},
+			"dataSources": {
+				"primary": "ds_YrCvFajp"
+			},
+			"title": "Hosts reporting"
+		},
+		"viz_XWtHwjcA": {
+			"type": "splunk.singlevalue",
+			"options": {},
+			"dataSources": {
+				"primary": "ds_WCbVItEX"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Events received (last 24h)"
+		},
+		"viz_ClHIN0WZ": {
+			"type": "splunk.singlevalue",
+			"options": {},
+			"dataSources": {
+				"primary": "ds_GzqMRRUi"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Failed logins (last 24h)"
+		},
+		"viz_zrqAMUHW": {
+			"type": "splunk.column",
+			"options": {
+				"yAxisAbbreviation": "off",
+				"y2AxisAbbreviation": "off",
+				"showRoundedY2AxisLabels": false,
+				"legendTruncation": "ellipsisMiddle",
+				"showY2MajorGridLines": true
+			},
+			"dataSources": {
+				"primary": "ds_dFpBe9P4"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Events over time"
+		},
+		"viz_iBgVym6k": {
+			"type": "splunk.bar",
+			"options": {
+				"yAxisAbbreviation": "off",
+				"y2AxisAbbreviation": "off",
+				"showRoundedY2AxisLabels": false,
+				"legendTruncation": "ellipsisMiddle",
+				"showY2MajorGridLines": true
+			},
+			"dataSources": {
+				"primary": "ds_Y6pXAbas"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Failed logins by user"
+		},
+		"viz_MkQjPomE": {
+			"type": "splunk.table",
+			"options": {
+				"showInternalFields": false
+			},
+			"dataSources": {
+				"primary": "ds_mBXQO6y4"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Latest events"
+		},
+		"viz_9osOe4AL": {
+			"type": "splunk.bar",
+			"options": {
+				"yAxisAbbreviation": "off",
+				"y2AxisAbbreviation": "off",
+				"showRoundedY2AxisLabels": false,
+				"legendTruncation": "ellipsisMiddle",
+				"showY2MajorGridLines": true
+			},
+			"dataSources": {
+				"primary": "ds_cxRXxefs"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Network devices: events by type (Cisco-style)"
+		},
+		"viz_Wz2tOeR2": {
+			"type": "splunk.table",
+			"options": {
+				"showInternalFields": false
+			},
+			"dataSources": {
+				"primary": "ds_OW0Iv80C"
+			},
+			"eventHandlers": [
+				{
+					"type": "drilldown.linkToSearch",
+					"options": {
+						"type": "auto",
+						"newTab": false
+					}
+				}
+			],
+			"title": "Network devices: latest events"
+		},
+		"viz_XsU6Z35j": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_siA78s3k",
+				"fieldsummary": "ds_e0OYoqNM"
+			}
+		},
+		"viz_b07ZfhLl": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_mhZattYO",
+				"fieldsummary": "ds_WZrKCVax"
+			}
+		},
+		"viz_ZxoLPSlI": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_9qecGbMB",
+				"fieldsummary": "ds_3jkbd90N"
+			}
+		},
+		"viz_kXComDE3": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_8nB8FqqF",
+				"fieldsummary": "ds_7hnM65n1"
+			}
+		},
+		"viz_GrqfGPWw": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_AXNdaJbU",
+				"fieldsummary": "ds_SpeP2kwF"
+			}
+		},
+		"viz_OeBUGz6v": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_BYVHaK6y",
+				"fieldsummary": "ds_tgLbnc6C"
+			}
+		},
+		"viz_HndJrn08": {
+			"type": "splunk.events",
+			"options": {
+				"list.drilldown": "none"
+			},
+			"dataSources": {
+				"primary": "ds_PHwEgal3",
+				"fieldsummary": "ds_FXilkF7A"
+			}
+		}
+	},
+	"inputs": {},
+	"layout": {
+		"options": {},
+		"globalInputs": [],
+		"tabs": {
+			"items": [
+				{
+					"layoutId": "layout_1",
+					"label": "New tab"
+				}
+			]
+		},
+		"layoutDefinitions": {
+			"layout_1": {
+				"type": "grid",
+				"structure": [
+					{
+						"item": "viz_kYELvyAJ",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 0,
+							"w": 480,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_QrcjFYfM",
+						"type": "block",
+						"position": {
+							"x": 480,
+							"y": 0,
+							"w": 480,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_iNb2IJqI",
+						"type": "block",
+						"position": {
+							"x": 960,
+							"y": 0,
+							"w": 480,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_AOfWwWha",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 250,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_3yvtJIGH",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 500,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_F0Lsp3iV",
+						"type": "block",
+						"position": {
+							"x": 720,
+							"y": 500,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_XWtHwjcA",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 750,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_ClHIN0WZ",
+						"type": "block",
+						"position": {
+							"x": 720,
+							"y": 750,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_zrqAMUHW",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 1000,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_iBgVym6k",
+						"type": "block",
+						"position": {
+							"x": 720,
+							"y": 1000,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_MkQjPomE",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 1250,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_9osOe4AL",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 1500,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_Wz2tOeR2",
+						"type": "block",
+						"position": {
+							"x": 720,
+							"y": 1500,
+							"w": 720,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_XsU6Z35j",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 1750,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_b07ZfhLl",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 2000,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_ZxoLPSlI",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 2250,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_kXComDE3",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 2500,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_GrqfGPWw",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 2750,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_OeBUGz6v",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 3000,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_HndJrn08",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 3250,
+							"w": 1440,
+							"h": 250
+						}
+					},
+					{
+						"item": "viz_KTJ7UUl7",
+						"type": "block",
+						"position": {
+							"x": 0,
+							"y": 3500,
+							"w": 1440,
+							"h": 300
+						}
+					}
+				],
+				"options": {
+					"width": 1440,
+					"height": 3500
+				}
+			}
+		}
+	},
+	"title": "Ops Overview Copy",
+	"description": "Simple view of what is coming in and what looks wrong. Source: index=endpoint.",
+	"defaults": {
+		"dataSources": {
+			"ds.search": {
+				"options": {
+					"queryParameters": {}
+				}
+			}
+		}
+	}
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{
+	"hideEdit": false,
+	"hideOpenInSearch": false,
+	"hideExport": false
+}
+    ]]></meta>
+    <meta type="conversionReport"><![CDATA[
+{
+	"conversionErrors": [],
+	"conversionWarnings": [
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "wrap",
+			"optionValue": "true",
+			"line": 92,
+			"convertedId": "viz_iNb2IJqI",
+			"vizType": "splunk.table"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 275,
+			"convertedId": "viz_XsU6Z35j",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 278,
+			"convertedId": "viz_XsU6Z35j",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 279,
+			"convertedId": "viz_XsU6Z35j",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 281,
+			"convertedId": "viz_XsU6Z35j",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 282,
+			"convertedId": "viz_XsU6Z35j",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 283,
+			"convertedId": "viz_XsU6Z35j",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 296,
+			"convertedId": "viz_b07ZfhLl",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 299,
+			"convertedId": "viz_b07ZfhLl",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 300,
+			"convertedId": "viz_b07ZfhLl",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 302,
+			"convertedId": "viz_b07ZfhLl",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 303,
+			"convertedId": "viz_b07ZfhLl",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 304,
+			"convertedId": "viz_b07ZfhLl",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 318,
+			"convertedId": "viz_ZxoLPSlI",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 321,
+			"convertedId": "viz_ZxoLPSlI",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 322,
+			"convertedId": "viz_ZxoLPSlI",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 324,
+			"convertedId": "viz_ZxoLPSlI",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 325,
+			"convertedId": "viz_ZxoLPSlI",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 326,
+			"convertedId": "viz_ZxoLPSlI",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 340,
+			"convertedId": "viz_kXComDE3",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 343,
+			"convertedId": "viz_kXComDE3",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 344,
+			"convertedId": "viz_kXComDE3",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 346,
+			"convertedId": "viz_kXComDE3",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 347,
+			"convertedId": "viz_kXComDE3",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 348,
+			"convertedId": "viz_kXComDE3",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 361,
+			"convertedId": "viz_GrqfGPWw",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 364,
+			"convertedId": "viz_GrqfGPWw",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 365,
+			"convertedId": "viz_GrqfGPWw",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 367,
+			"convertedId": "viz_GrqfGPWw",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 368,
+			"convertedId": "viz_GrqfGPWw",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 369,
+			"convertedId": "viz_GrqfGPWw",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 382,
+			"convertedId": "viz_OeBUGz6v",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 385,
+			"convertedId": "viz_OeBUGz6v",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 386,
+			"convertedId": "viz_OeBUGz6v",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 388,
+			"convertedId": "viz_OeBUGz6v",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 389,
+			"convertedId": "viz_OeBUGz6v",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 390,
+			"convertedId": "viz_OeBUGz6v",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "count",
+			"optionValue": "20",
+			"line": 404,
+			"convertedId": "viz_HndJrn08",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "maxLines",
+			"optionValue": "5",
+			"line": 407,
+			"convertedId": "viz_HndJrn08",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "raw.drilldown",
+			"optionValue": "full",
+			"line": 408,
+			"convertedId": "viz_HndJrn08",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.drilldown",
+			"optionValue": "all",
+			"line": 410,
+			"convertedId": "viz_HndJrn08",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.sortDirection",
+			"optionValue": "asc",
+			"line": 411,
+			"convertedId": "viz_HndJrn08",
+			"vizType": "splunk.events"
+		},
+		{
+			"type": "unsupportedOptionGeneric",
+			"optionName": "table.wrap",
+			"optionValue": "1",
+			"line": 412,
+			"convertedId": "viz_HndJrn08",
+			"vizType": "splunk.events"
+		}
+	],
+	"counts": {
+		"visualizations": {
+			"count": 20,
+			"convertedCount": 20,
+			"configCount": 159,
+			"convertedConfigCount": 116
+		},
+		"inputs": {
+			"count": 0,
+			"convertedCount": 0,
+			"configCount": 0,
+			"convertedConfigCount": 0
+		},
+		"searches": {
+			"count": 20,
+			"convertedCount": 20,
+			"configCount": 68,
+			"convertedConfigCount": 68
+		},
+		"dataSources": 27,
+		"panels": {
+			"count": 20,
+			"convertedCount": 20,
+			"configCount": 0,
+			"convertedConfigCount": 0
+		},
+		"rows": {
+			"count": 14,
+			"convertedCount": 14,
+			"configCount": 0,
+			"convertedConfigCount": 0
+		},
+		"dashboardLevelConfigs": {
+			"count": 1,
+			"convertedCount": 1,
+			"configCount": 2,
+			"convertedConfigCount": 2
+		}
+	},
+	"conversionTime": 1797735103841,
+	"originDashboardTitle": "Ops Overview",
+	"originDashboardId": "ops_overview",
+	"originDashboardApp": "cmmc"
+}
+    ]]></meta>
+</dashboard>

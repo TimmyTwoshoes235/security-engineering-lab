@@ -1,0 +1,10 @@
+<panel>
+  <title>Events received (last 24h)</title>
+  <single>
+    <search>
+      <query>index=endpoint | stats count</query>
+      <earliest>-24h</earliest>
+      <latest>now</latest>
+    </search>
+  </single>
+</panel>

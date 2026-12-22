@@ -1,0 +1,10 @@
+<panel>
+  <title>Failed logins (last 24h)</title>
+  <single>
+    <search>
+      <query>index=endpoint "Failed password" | stats count</query>
+      <earliest>-24h</earliest>
+      <latest>now</latest>
+    </search>
+  </single>
+</panel>

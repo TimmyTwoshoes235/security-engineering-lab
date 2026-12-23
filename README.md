@@ -45,3 +45,6 @@ line. The rescan caught it, and the corrected playbook passed them.
 ### Limits
 This is not a certified STIG assessment. Most rules do not apply to a container,
 which has no kernel or boot loader of its own.
+
+## 3. STIG remediation on a VM
+Rocky Linux 9 VM: failures reduced from 257 to 19. See [stig/vm-results.md](stig/vm-results.md).

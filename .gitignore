@@ -1,0 +1,6 @@
+*.tfstate*
+.terraform/
+inventory.ini
+.env
+*.iso
+*.log

@@ -1,0 +1,8 @@
+- hosts: all
+  tasks:
+    - name: Add an audit user
+      user: {name: auditor, shell: /bin/bash}
+    - name: Add a login warning banner
+      copy: {dest: /etc/issue, content: "Authorized use only.\n"}
+    - name: Lock down the shadow file
+      file: {path: /etc/shadow, mode: "0640"}
